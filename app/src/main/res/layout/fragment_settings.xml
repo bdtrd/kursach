@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_background"
+    android:fillViewport="true"
+    tools:context=".ui.settings.SettingsFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/fragment_settings_content_padding_bottom">
+
+        <TextView
+            android:id="@+id/temperature_unit_title_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_settings_temperature_unit_title_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_settings_temperature_unit_title_margin_top"
+            android:layout_marginEnd="@dimen/fragment_settings_temperature_unit_title_margin_horizontal"
+            android:text="@string/settings_temperature_unit_title"
+            android:textColor="@color/headline_text"
+            android:textSize="@dimen/fragment_settings_temperature_unit_title_text_size"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/temperature_unit_description_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_settings_temperature_unit_description_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_settings_temperature_unit_description_margin_top"
+            android:layout_marginEnd="@dimen/fragment_settings_temperature_unit_description_margin_horizontal"
+            android:text="@string/settings_temperature_unit_description"
+            android:textColor="@color/body_text"
+            android:textSize="@dimen/fragment_settings_temperature_unit_description_text_size"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/temperature_unit_title_text" />
+
+        <TextView
+            android:id="@+id/temperature_unit_value_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_settings_temperature_unit_value_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_settings_temperature_unit_value_margin_top"
+            android:layout_marginEnd="@dimen/fragment_settings_temperature_unit_value_margin_end"
+            android:text="@string/settings_temperature_unit_value_celsius"
+            android:textColor="@color/headline_text"
+            android:textSize="@dimen/fragment_settings_temperature_unit_value_text_size"
+            app:layout_constraintEnd_toStartOf="@id/temperature_unit_switch"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/temperature_unit_description_text"
+            tools:text="Текущая единица: Фаренгейт" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/temperature_unit_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/fragment_settings_temperature_unit_switch_margin_end"
+            app:layout_constraintBaseline_toBaselineOf="@id/temperature_unit_value_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

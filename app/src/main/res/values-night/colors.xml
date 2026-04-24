@@ -1,0 +1,16 @@
+<resources>
+    <color name="color_primary">#AFC7FF</color>
+    <color name="color_on_primary">#09204F</color>
+    <color name="color_primary_container">#1E3C78</color>
+    <color name="color_on_primary_container">#DCE7FF</color>
+    <color name="screen_background">#0F1724</color>
+    <color name="card_background">#172233</color>
+    <color name="card_stroke">#2F3C4F</color>
+    <color name="input_background">#172233</color>
+    <color name="input_stroke">#445169</color>
+    <color name="headline_text">#F4F7FC</color>
+    <color name="body_text">#D2DAE7</color>
+    <color name="muted_text">#9DA9BC</color>
+    <color name="action_text">#AFC7FF</color>
+    <color name="error_text">#FFB4AB</color>
+</resources>

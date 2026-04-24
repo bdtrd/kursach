@@ -1,0 +1,7 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/input_background" />
+    <stroke
+        android:width="@dimen/bg_city_input_shape_stroke_width"
+        android:color="@color/input_stroke" />
+    <corners android:radius="@dimen/bg_city_input_shape_corner_radius" />
+</shape>
