@@ -1,30 +1,29 @@
-package com.meowmurmur.kursach.data.local;
+package com.meowmurmur.kursach.data.local
 
-import androidx.room.Dao;
-import androidx.room.Insert;
-import androidx.room.OnConflictStrategy;
-import androidx.room.Query;
-import java.util.List;
-import kotlinx.coroutines.flow.Flow;
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
 
 @Dao
-public interface SavedCityDao {
+interface SavedCityDao {
 
     @Query("SELECT * FROM saved_cities ORDER BY display_order ASC")
-    Flow<List<SavedCityEntity>> observeSavedCities();
+    fun observeSavedCities(): Flow<List<SavedCityEntity>>
 
     @Query("SELECT COALESCE(MAX(display_order), -1) FROM saved_cities")
-    int getMaxDisplayOrder();
+    fun getMaxDisplayOrder(): Int
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    long insert(SavedCityEntity city);
+    fun insert(city: SavedCityEntity): Long
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void insertAll(List<SavedCityEntity> cities);
+    fun insertAll(cities: List<SavedCityEntity>)
 
     @Query("SELECT COUNT(*) FROM saved_cities")
-    int countSavedCities();
+    fun countSavedCities(): Int
 
     @Query("DELETE FROM saved_cities WHERE id = :cityId")
-    void deleteById(String cityId);
+    fun deleteById(cityId: String)
 }

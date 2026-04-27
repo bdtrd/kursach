@@ -1,14 +1,14 @@
-package com.meowmurmur.kursach.data.local;
+package com.meowmurmur.kursach.data.local
 
-import androidx.room.Database;
-import androidx.room.RoomDatabase;
+import androidx.room.Database
+import androidx.room.RoomDatabase
 
 @Database(
-    entities = {SavedCityEntity.class},
+    entities = [SavedCityEntity::class],
     version = 1,
     exportSchema = false
 )
-public abstract class WeatherDatabase extends RoomDatabase {
+abstract class WeatherDatabase : RoomDatabase() {
 
-    public abstract SavedCityDao savedCityDao();
+    abstract fun savedCityDao(): SavedCityDao
 }
