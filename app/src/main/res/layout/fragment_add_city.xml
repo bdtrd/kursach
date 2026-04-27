@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_background"
+    tools:context=".ui.addcity.AddCityFragment">
+
+    <TextView
+        android:id="@+id/title_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_add_city_title_margin_horizontal"
+        android:layout_marginTop="@dimen/fragment_add_city_title_margin_top"
+        android:layout_marginEnd="@dimen/fragment_add_city_title_margin_horizontal"
+        android:text="@string/main_title"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/fragment_add_city_title_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/subtitle_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_add_city_title_margin_horizontal"
+        android:layout_marginTop="@dimen/fragment_add_city_subtitle_margin_top"
+        android:layout_marginEnd="@dimen/fragment_add_city_title_margin_horizontal"
+        android:text="@string/main_subtitle"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/fragment_add_city_subtitle_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_text" />
+
+    <EditText
+        android:id="@+id/city_input"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="@dimen/fragment_add_city_city_input_height"
+        android:layout_marginStart="@dimen/fragment_add_city_city_input_margin_horizontal"
+        android:layout_marginTop="@dimen/fragment_add_city_city_input_margin_top"
+        android:layout_marginEnd="@dimen/fragment_add_city_city_input_margin_end"
+        android:background="@drawable/bg_city_input"
+        android:gravity="center_vertical"
+        android:hint="@string/main_input_hint"
+        android:imeOptions="actionDone"
+        android:inputType="textCapWords"
+        android:paddingStart="@dimen/fragment_add_city_city_input_padding_horizontal"
+        android:paddingEnd="@dimen/fragment_add_city_city_input_padding_horizontal"
+        android:textColor="@color/body_text"
+        android:textColorHint="@color/muted_text"
+        android:textSize="@dimen/fragment_add_city_city_input_text_size"
+        app:layout_constraintEnd_toStartOf="@id/add_city_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/subtitle_text" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/add_city_button"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/fragment_add_city_add_city_button_height"
+        android:layout_marginEnd="@dimen/fragment_add_city_city_input_margin_horizontal"
+        android:minWidth="@dimen/fragment_add_city_add_city_button_min_width"
+        android:text="@string/main_add_button"
+        android:textSize="@dimen/fragment_add_city_add_city_button_text_size"
+        app:cornerRadius="@dimen/fragment_add_city_add_city_button_corner_radius"
+        app:layout_constraintBottom_toBottomOf="@id/city_input"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/city_input" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/forecast_list"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="@dimen/match_constraints"
+        android:layout_marginStart="@dimen/fragment_add_city_forecast_list_margin_horizontal"
+        android:layout_marginTop="@dimen/fragment_add_city_forecast_list_margin_top"
+        android:layout_marginEnd="@dimen/fragment_add_city_forecast_list_margin_horizontal"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/fragment_add_city_forecast_list_padding_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/city_input"
+        tools:itemCount="2"
+        tools:listitem="@layout/item_city_forecast" />
+
+    <TextView
+        android:id="@+id/empty_state_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_add_city_empty_state_margin_horizontal"
+        android:layout_marginEnd="@dimen/fragment_add_city_empty_state_margin_horizontal"
+        android:layout_marginBottom="@dimen/fragment_add_city_empty_state_margin_bottom"
+        android:gravity="center"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/fragment_add_city_empty_state_text_size"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/city_input"
+        tools:text="Список пока пуст." />
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fragment_add_city_progress_bar_margin_top"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/city_input" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/item_daily_forecast_root_margin_bottom"
+    android:background="@drawable/bg_weather_card"
+    android:padding="@dimen/item_daily_forecast_root_padding">
+
+    <TextView
+        android:id="@+id/day_label_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/item_daily_forecast_day_label_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/day_temperature_text"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Пн" />
+
+    <TextView
+        android:id="@+id/day_temperature_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/item_daily_forecast_day_temperature_margin_start"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/item_daily_forecast_day_temperature_text_size"
+        app:layout_constraintBaseline_toBaselineOf="@id/day_label_text"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="18° / 9°" />
+
+    <TextView
+        android:id="@+id/day_summary_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_daily_forecast_day_summary_margin_top"
+        android:textColor="@color/body_text"
+        android:textSize="@dimen/item_daily_forecast_day_summary_text_size"
+        app:layout_constraintEnd_toStartOf="@id/day_temperature_text"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/day_label_text"
+        tools:text="Переменная облачность" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/addCityGraph">
+
+    <navigation
+        android:id="@+id/addCityGraph"
+        android:label="@string/screen_add_city_label"
+        app:startDestination="@id/addCityFragment">
+
+        <fragment
+            android:id="@+id/addCityFragment"
+            android:name="com.meowmurmur.kursach.ui.addcity.AddCityFragment"
+            android:label="@string/screen_add_city_label">
+
+            <action
+                android:id="@+id/action_addCityFragment_to_cityWeatherFragment"
+                app:destination="@id/cityWeatherFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/cityWeatherFragment"
+            android:name="com.meowmurmur.kursach.ui.weather.CityWeatherFragment"
+            android:label="@string/screen_city_weather_label">
+
+            <argument
+                android:name="cityId"
+                app:argType="string" />
+        </fragment>
+    </navigation>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.meowmurmur.kursach.ui.settings.SettingsFragment"
+        android:label="@string/screen_settings_label" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.meowmurmur.kursach.ui.about.AboutFragment"
+        android:label="@string/screen_about_label" />
+
+</navigation>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_background"
+    tools:context=".ui.weather.CityWeatherFragment">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/content_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.42" />
+
+    <TextView
+        android:id="@+id/city_name_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_city_name_margin_start"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_city_name_margin_top"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_city_name_margin_end"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/fragment_city_weather_land_city_name_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/content_guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Ижевск" />
+
+    <TextView
+        android:id="@+id/country_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_country_text_margin_start"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_country_text_margin_top"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_country_text_margin_end"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/fragment_city_weather_land_country_text_text_size"
+        app:layout_constraintEnd_toStartOf="@id/content_guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/city_name_text"
+        tools:text="Страна: RU" />
+
+    <TextView
+        android:id="@+id/current_temperature_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_current_temperature_margin_start"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_current_temperature_margin_top"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_current_temperature_margin_end"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/fragment_city_weather_land_current_temperature_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/content_guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/country_text"
+        tools:text="18°" />
+
+    <TextView
+        android:id="@+id/current_summary_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_current_summary_margin_start"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_current_summary_margin_top"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_current_summary_margin_end"
+        android:textColor="@color/body_text"
+        android:textSize="@dimen/fragment_city_weather_land_current_summary_text_size"
+        app:layout_constraintEnd_toStartOf="@id/content_guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/current_temperature_text"
+        tools:text="Сейчас: Ясно" />
+
+    <TextView
+        android:id="@+id/updated_at_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_updated_at_margin_start"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_updated_at_margin_top"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_updated_at_margin_end"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/fragment_city_weather_land_updated_at_text_size"
+        app:layout_constraintEnd_toStartOf="@id/content_guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/current_summary_text"
+        tools:text="Обновлено в 19:20" />
+
+    <TextView
+        android:id="@+id/daily_title_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_daily_title_margin_start"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_daily_title_margin_top"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_daily_title_margin_end"
+        android:text="@string/city_weather_daily_title"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/fragment_city_weather_land_daily_title_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/content_guideline"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/daily_forecast_list"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="@dimen/match_constraints"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_daily_forecast_list_margin_start"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_daily_forecast_list_margin_top"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_daily_forecast_list_margin_end"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/fragment_city_weather_land_daily_forecast_list_padding_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/content_guideline"
+        app:layout_constraintTop_toBottomOf="@id/daily_title_text"
+        tools:itemCount="5"
+        tools:listitem="@layout/item_daily_forecast" />
+
+    <TextView
+        android:id="@+id/state_message_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fragment_city_weather_land_state_message_margin_start"
+        android:layout_marginEnd="@dimen/fragment_city_weather_land_state_message_margin_end"
+        android:gravity="center"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/fragment_city_weather_land_state_message_text_size"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/content_guideline"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Загружаю прогноз для выбранного города." />
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fragment_city_weather_land_progress_bar_margin_top"
+        app:layout_constraintEnd_toEndOf="@id/state_message_text"
+        app:layout_constraintStart_toStartOf="@id/state_message_text"
+        app:layout_constraintTop_toBottomOf="@id/state_message_text" />
+
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/content_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        app:constraint_referenced_ids="country_text,current_temperature_text,current_summary_text,updated_at_text,daily_title_text,daily_forecast_list" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

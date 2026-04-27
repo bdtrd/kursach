@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/item_city_forecast_root_margin_bottom"
+    android:background="@drawable/bg_weather_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:padding="@dimen/item_city_forecast_root_padding">
+
+    <TextView
+        android:id="@+id/city_name_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/item_city_forecast_remove_city_button_margin_start"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/item_city_forecast_city_name_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/remove_city_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Нижний Мяяяяу мяяяяяу-на-Дону" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/remove_city_button"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/item_city_remove_button"
+        android:textColor="@color/action_text"
+        android:textSize="@dimen/item_city_forecast_remove_city_button_text_size"
+        app:layout_constraintBaseline_toBaselineOf="@id/city_name_text"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/city_country_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_city_country_margin_top"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/item_city_forecast_city_country_text_size"
+        app:layout_constraintEnd_toStartOf="@id/remove_city_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/city_name_text"
+        tools:text="Страна: RU" />
+
+    <TextView
+        android:id="@+id/current_temperature_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_current_temperature_margin_top"
+        android:textColor="@color/headline_text"
+        android:textSize="@dimen/item_city_forecast_current_temperature_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/city_country_text"
+        tools:text="14°" />
+
+    <TextView
+        android:id="@+id/current_summary_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_current_summary_margin_top"
+        android:textColor="@color/body_text"
+        android:textSize="@dimen/item_city_forecast_current_summary_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/current_temperature_text"
+        tools:text="Сейчас: Переменная облачность" />
+
+    <TextView
+        android:id="@+id/day_one_label_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_day_one_label_margin_top"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/item_city_forecast_day_one_label_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/day_two_label_text"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/current_summary_text"
+        tools:text="Чт" />
+
+    <TextView
+        android:id="@+id/day_two_label_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/item_city_forecast_day_two_label_margin_start"
+        android:layout_marginTop="@dimen/item_city_forecast_day_two_label_margin_top"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/item_city_forecast_day_two_label_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/day_three_label_text"
+        app:layout_constraintStart_toEndOf="@id/day_one_label_text"
+        app:layout_constraintTop_toBottomOf="@id/current_summary_text"
+        tools:text="Пт" />
+
+    <TextView
+        android:id="@+id/day_three_label_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/item_city_forecast_day_three_label_margin_start"
+        android:layout_marginTop="@dimen/item_city_forecast_day_three_label_margin_top"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/item_city_forecast_day_three_label_text_size"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/day_two_label_text"
+        app:layout_constraintTop_toBottomOf="@id/current_summary_text"
+        tools:text="Сб" />
+
+    <TextView
+        android:id="@+id/day_one_value_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_day_one_value_margin_top"
+        android:textColor="@color/body_text"
+        android:textSize="@dimen/item_city_forecast_day_one_value_text_size"
+        app:layout_constraintEnd_toEndOf="@id/day_one_label_text"
+        app:layout_constraintStart_toStartOf="@id/day_one_label_text"
+        app:layout_constraintTop_toBottomOf="@id/day_one_label_text"
+        tools:text="14° / 7°" />
+
+    <TextView
+        android:id="@+id/day_two_value_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_day_two_value_margin_top"
+        android:textColor="@color/body_text"
+        android:textSize="@dimen/item_city_forecast_day_two_value_text_size"
+        app:layout_constraintEnd_toEndOf="@id/day_two_label_text"
+        app:layout_constraintStart_toStartOf="@id/day_two_label_text"
+        app:layout_constraintTop_toBottomOf="@id/day_two_label_text"
+        tools:text="12° / 6°" />
+
+    <TextView
+        android:id="@+id/day_three_value_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_day_three_value_margin_top"
+        android:textColor="@color/body_text"
+        android:textSize="@dimen/item_city_forecast_day_three_value_text_size"
+        app:layout_constraintEnd_toEndOf="@id/day_three_label_text"
+        app:layout_constraintStart_toStartOf="@id/day_three_label_text"
+        app:layout_constraintTop_toBottomOf="@id/day_three_label_text"
+        tools:text="10° / 5°" />
+
+    <TextView
+        android:id="@+id/updated_at_text"
+        android:layout_width="@dimen/match_constraints"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/item_city_forecast_updated_at_margin_top"
+        android:textColor="@color/muted_text"
+        android:textSize="@dimen/item_city_forecast_updated_at_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/day_one_value_text"
+        tools:text="Обновлено в 18:40" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

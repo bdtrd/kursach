@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_background"
+    android:fillViewport="true"
+    tools:context=".ui.about.AboutFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/fragment_about_content_padding_bottom">
+
+        <TextView
+            android:id="@+id/description_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_about_description_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_description_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_description_margin_horizontal"
+            android:text="@string/about_description"
+            android:textColor="@color/body_text"
+            android:textSize="@dimen/fragment_about_description_text_size"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/developer_title_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_about_developer_title_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_developer_title_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_developer_title_margin_horizontal"
+            android:text="@string/about_developer_title"
+            android:textColor="@color/headline_text"
+            android:textSize="@dimen/fragment_about_developer_title_text_size"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/description_text" />
+
+        <TextView
+            android:id="@+id/developer_value_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_about_developer_value_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_developer_value_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_developer_value_margin_horizontal"
+            android:text="@string/about_developer_value"
+            android:textColor="@color/body_text"
+            android:textSize="@dimen/fragment_about_developer_value_text_size"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/developer_title_text"
+            tools:text="Ижболдин Н.А., группа Б23-191-1" />
+
+        <TextView
+            android:id="@+id/sources_title_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_about_sources_title_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_sources_title_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_sources_title_margin_horizontal"
+            android:text="@string/about_sources_title"
+            android:textColor="@color/headline_text"
+            android:textSize="@dimen/fragment_about_sources_title_text_size"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/developer_value_text" />
+
+        <TextView
+            android:id="@+id/open_meteo_label_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_about_open_meteo_label_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_open_meteo_label_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_open_meteo_label_margin_horizontal"
+            android:text="@string/about_open_meteo_label"
+            android:textColor="@color/headline_text"
+            android:textSize="@dimen/fragment_about_open_meteo_label_text_size"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/sources_title_text" />
+
+        <TextView
+            android:id="@+id/open_meteo_url_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:autoLink="web"
+            android:layout_marginStart="@dimen/fragment_about_open_meteo_url_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_open_meteo_url_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_open_meteo_url_margin_horizontal"
+            android:linksClickable="true"
+            android:text="@string/about_open_meteo_url"
+            android:textColor="@color/action_text"
+            android:textSize="@dimen/fragment_about_open_meteo_url_text_size"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/open_meteo_label_text" />
+
+        <TextView
+            android:id="@+id/api_ninjas_label_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fragment_about_api_ninjas_label_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_api_ninjas_label_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_api_ninjas_label_margin_horizontal"
+            android:text="@string/about_api_ninjas_label"
+            android:textColor="@color/headline_text"
+            android:textSize="@dimen/fragment_about_api_ninjas_label_text_size"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/open_meteo_url_text" />
+
+        <TextView
+            android:id="@+id/api_ninjas_url_text"
+            android:layout_width="@dimen/match_constraints"
+            android:layout_height="wrap_content"
+            android:autoLink="web"
+            android:layout_marginStart="@dimen/fragment_about_api_ninjas_url_margin_horizontal"
+            android:layout_marginTop="@dimen/fragment_about_api_ninjas_url_margin_top"
+            android:layout_marginEnd="@dimen/fragment_about_api_ninjas_url_margin_horizontal"
+            android:linksClickable="true"
+            android:text="@string/about_api_ninjas_url"
+            android:textColor="@color/action_text"
+            android:textSize="@dimen/fragment_about_api_ninjas_url_text_size"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/api_ninjas_label_text" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
